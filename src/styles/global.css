@@ -19,6 +19,7 @@
 
 * { box-sizing: border-box; }
 body {
+  position: relative;
   margin: 0;
   height: 100svh;
   overflow: hidden;
@@ -46,8 +47,23 @@ a:focus-visible { outline: 1px solid var(--olive); outline-offset: 6px; }
 }
 .skip-link:focus { position: fixed; top: 20px; left: 20px; z-index: 5; }
 
+.page-nav {
+  position: absolute;
+  top: clamp(18px, 4svh, 40px);
+  right: clamp(24px, 4vw, 64px);
+  z-index: 4;
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.page-nav a { padding: 4px 0; transition: color .2s; }
+.page-nav a:hover, .page-nav a[aria-current="page"] { color: var(--ink); }
+
 .reading-surface {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   outline: none;
@@ -138,7 +154,6 @@ time { font-size: 13px; letter-spacing: .1em; color: var(--muted); }
 .prose td, .prose th { border-bottom: 1px solid #9998; padding: 4px; }
 .prose .toc { display: none; }
 .article-heading { break-inside: avoid; }
-.article-end { padding: 35px 0; break-inside: avoid; font-size: 14px; }
 
 .sky-scene {
   /* Persist the nodes without introducing a new stacking/blending context.
@@ -261,6 +276,7 @@ time { font-size: 13px; letter-spacing: .1em; color: var(--muted); }
   .prose h2 { font-size: 21px; }
 }
 @media (max-height: 500px) {
+  .page-nav { top: 8px; }
   .reading-window { top: 36px; bottom: 36px; }
   .post-list h2 { font-size: 19px; margin-bottom: 4px; }
   .post-list a { padding: 6px 0; }
@@ -270,8 +286,8 @@ time { font-size: 13px; letter-spacing: .1em; color: var(--muted); }
 }
 @media print {
   body { height: auto; overflow: visible; background: white; }
-  .sky-scene { display: none; }
-  .reading-surface { height: auto; }
+  .sky-scene, .page-nav { display: none; }
+  .reading-surface { position: static; height: auto; }
   .reading-window { position: static; overflow: visible; }
   .prose { height: auto; columns: auto; transform: none !important; }
   .index-track { display: block; transform: none !important; }

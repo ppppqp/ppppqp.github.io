@@ -6,7 +6,7 @@ Desktop text uses two columns, and mobile uses one. The wheel, direction keys, o
 
 Astro client navigation retains the background scene and cloud animation times between the homepage and articles. Each page initializes its own pagination and cleans up its listeners before the next swap.
 
-The homepage contains article titles and dates. Articles retain their original `/blog/<slug>/` URLs. An article's final `目录` link, or Escape, returns to the homepage. `/rand/`, `/tech/`, and `/blog/` redirect there as well. RSS and sitemap contain only published articles.
+The homepage contains article titles and dates. Articles retain their original `/blog/<slug>/` URLs. Absolutely positioned links in the upper-right corner open the directory and the original About content without taking up layout space. Escape also returns from an article to the homepage. `/rand/`, `/tech/`, and `/blog/` redirect there as well. RSS and sitemap contain only published articles.
 
 ```sh
 npm ci
