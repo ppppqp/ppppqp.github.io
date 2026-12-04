@@ -1,0 +1,26 @@
+---
+import Book from '../layouts/Book.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', ({ data }) => data.tag === 'Random'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const groups = Array.from({ length: Math.ceil(posts.length / 4) }, (_, i) => posts.slice(i * 4, i * 4 + 4));
+const date = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '.');
+---
+<Book>
+  <div class="index-track" data-page-track>
+    {groups.map(group => (
+      <section class="index-leaf">
+        <ul class="post-list">
+          {group.map(post => (
+            <li>
+              <a href={`/blog/${post.slug}/`}>
+                <h2>{post.data.title}</h2>
+                <time datetime={post.data.pubDate.toISOString()}>{date(post.data.pubDate)}</time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Book>

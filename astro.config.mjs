@@ -16,7 +16,9 @@ export default defineConfig({
   site: "https://ppppqp.github.io",
   integrations: [mdx(), sitemap(), react()],
   redirects: {
-    "/": "/tech",
+    "/rand": "/",
+    "/tech": "/",
+    "/blog": "/",
   },
   markdown: {
     shikiConfig: {

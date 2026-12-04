@@ -1,0 +1,37 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { fade } from 'astro:transitions';
+interface Props { title?: string; description?: string; reader?: boolean; }
+const { title = SITE_TITLE, description = SITE_DESCRIPTION, reader = false } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head><BaseHead title={title} description={description || SITE_DESCRIPTION} /></head>
+  <body>
+    <a class="skip-link" href="#book">跳至正文</a>
+    <main id="book" class:list={['reading-surface', { reader }]} aria-label={title} tabindex="-1" transition:name="reading" transition:animate={fade({ duration: '0.3s' })}>
+      <div class="reading-window" data-book-window><slot /></div>
+      <span class="sr-only" role="status" aria-live="polite" data-page-status></span>
+    </main>
+    <div id="sky" class="sky-scene" aria-hidden="true" transition:persist="sky" transition:name="sky" transition:animate="none">
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="paper-fibers" aria-hidden="true"></div>
+      <div class="sunlight" aria-hidden="true"></div>
+      <div class="cloud-overlay" aria-hidden="true">
+        {[0, 1].map(copy => (
+          <div class:list={['cloud-field', { 'cloud-field-following': copy === 1 }]}>
+            <div class="cloud-shadow cloud-one"></div>
+            <div class="cloud-shadow cloud-two"></div>
+            <div class="cloud-shadow cloud-three"></div>
+            <div class="cloud-shadow cloud-four"></div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <script>
+      import '../scripts/book';
+      import '../scripts/sky';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <filter id="contour" x="-15%" y="-20%" width="130%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".014 .019" numOctaves="3" seed="61" result="air"/>
+      <feDisplacementMap in="SourceGraphic" in2="air" scale="74" xChannelSelector="R" yChannelSelector="G" result="outline"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".005 .009" numOctaves="3" seed="70" result="density"/>
+      <feColorMatrix in="density" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.35 0 0 0 -.08" result="translucency"/>
+      <feComposite in="outline" in2="translucency" operator="in"/>
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#contour)" fill-rule="evenodd">
+    <path opacity="1" d="M99 461C71 419 140 399 183 409C242 422 261 379 310 370C355 361 377 397 417 365C454 335 409 308 437 276C466 242 511 277 539 247C568 218 537 181 581 155C625 130 646 171 681 156C728 136 755 82 797 100C844 121 805 160 775 173C737 190 747 225 705 241C660 257 677 299 634 318C590 337 571 307 539 331C505 357 554 396 517 424C484 448 450 414 418 440C388 467 416 502 373 520C327 541 306 500 263 513C217 528 195 568 152 550C114 533 144 492 99 461Z"/>
+    <path opacity=".7" d="M744 361C716 331 758 308 792 325C827 344 857 309 892 327C926 343 904 375 935 386C969 400 1030 367 1052 404C1077 447 1024 466 989 447C952 427 933 453 904 436C872 416 873 394 835 402C796 412 777 387 744 361Z"/>
+    <path opacity=".35" d="M228 271C202 248 237 218 268 235C302 211 339 232 313 257C285 280 261 256 250 282C236 303 218 289 228 271Z"/>
+  </g>
+</svg>

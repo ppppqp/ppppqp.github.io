@@ -1,385 +1,280 @@
-/*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
-
-
+@font-face {
+  font-family: Minion;
+  src: url('/fonts/MinionPro-Regular.otf') format('opentype');
+  font-display: swap;
+}
 
 :root {
-	--dark: #1b1b1b;
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow: 0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+  --ink: #3c4035;
+  --muted: #828270;
+  --olive: #69704f;
+  --gutter: clamp(56px, 6vw, 100px);
+  --serif: Minion, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, serif;
+  color-scheme: light;
+  font-family: var(--serif);
+  color: var(--ink);
+  background: #fffffd;
+  font-synthesis: none;
 }
 
-
-@font-face {
-	font-family: 'Atkinson';
-	src: url('/fonts/atkinson-regular.woff') format('woff');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: 'Atkinson';
-	src: url('/fonts/atkinson-bold.woff') format('woff');
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-}
-
-
-@font-face {
-	font-family: 'MinionPro-Regular';
-	src: url('/fonts/MinionPro-Regular.otf') format('opentype');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: 'Open Sans';
-	src: url('/fonts/OpenSans-Light.ttf') format('truetype');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: 'Open Sans';
-	src: url('/fonts/OpenSans-Regular.ttf') format('truetype');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: 'Open Sans';
-	src: url('/fonts/OpenSans-SemiBold.ttf') format('truetype');
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: 'Open Sans';
-	src: url('/fonts/OpenSans-SemiBoldItalic.ttf') format('truetype');
-	font-weight: 700;
-	font-style: italic;
-	font-display: swap;
-}
-
-
+* { box-sizing: border-box; }
 body {
-	font-family: 'Open Sans', 'MinionPro-Regular';
-	margin: 0;
-	padding: 0;
-	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
-	word-wrap: break-word;
-	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 16px;
-	line-height: 1.7;
+  margin: 0;
+  height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 76% 18%, #ffffff 0%, #fffdf433 32%, transparent 66%),
+    radial-gradient(ellipse at 94% 65%, #fff2d84d 0%, transparent 58%),
+    radial-gradient(ellipse at 5% 18%, #e6f2fc66 0%, transparent 60%),
+    #fffffd;
+  isolation: isolate;
+  font-size: 16px;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 1px solid var(--olive); outline-offset: 6px; }
+::selection { background: #cce4f58c; }
+
+.sr-only, .skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus { position: fixed; top: 20px; left: 20px; z-index: 5; }
+
+.reading-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+.reading-window {
+  position: absolute;
+  inset: clamp(64px, 14svh, 160px) max(16vw, calc((100vw - 960px) / 2));
+  /* Clipping prevents both native scrolling and focus-triggered panning. */
+  overflow: clip;
+  touch-action: pan-y;
+}
+.index-track {
+  display: flex;
+  gap: var(--gutter);
+  height: 100%;
+  width: 100%;
+}
+.index-leaf {
+  flex: 0 0 calc((100% - var(--gutter)) / 2);
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  height: min(100%, 440px);
+  width: 100%;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+}
+.post-list li { min-height: 0; display: flex; align-items: center; }
+.post-list a { display: block; max-width: 100%; padding: 8px 0; }
+.post-list h2 {
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  margin: 0 0 6px;
+  transition: color .25s;
+}
+.post-list a:hover h2 { color: var(--olive); }
+time { font-size: 13px; letter-spacing: .1em; color: var(--muted); }
+
+.prose {
+  width: 100%;
+  height: 100%;
+  column-count: 2;
+  column-gap: var(--gutter);
+  column-fill: auto;
+  font-size: 16px;
+  line-height: 1.85;
+  text-align: justify;
+  overflow-wrap: anywhere;
+  widows: 3;
+  orphans: 3;
+}
+.prose p { margin: 0 0 .85em; }
+.prose h1, .prose h2, .prose h3 {
+  font-weight: 400;
+  line-height: 1.5;
+  break-after: avoid;
+  text-align: left;
+}
+.prose h1 { font-size: 29px; margin: 12px 0 24px; }
+.prose h2 { font-size: 22px; margin: 1em 0 .6em; }
+.prose h3 { font-size: 19px; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose a { text-decoration: underline; text-underline-offset: 4px; color: var(--olive); }
+.prose img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(var(--page-height, 600px) * .65);
+  object-fit: contain;
+  margin: 16px auto;
+  break-inside: avoid;
+}
+.prose blockquote {
+  margin: 22px 0;
+  padding: 0 0 0 22px;
+  color: #74765f;
+}
+.prose code { font-size: .85em; background: #8e927215; padding: 2px 4px; }
+.prose pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; padding: 12px; break-inside: avoid; }
+.prose table { font-size: 14px; max-width: 100%; border-collapse: collapse; }
+.prose td, .prose th { border-bottom: 1px solid #9998; padding: 4px; }
+.prose .toc { display: none; }
+.article-heading { break-inside: avoid; }
+.article-end { padding: 35px 0; break-inside: avoid; font-size: 14px; }
+
+.sky-scene {
+  /* Persist the nodes without introducing a new stacking/blending context.
+     Each overlay blends directly with the page, as before the glass theme. */
+  display: contents;
+}
+.paper-grain, .paper-fibers, .sunlight, .cloud-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+/* Keep the grain at paper scale instead of stretching it with the viewport.
+   Multiply catches the light between letters; soft-light gives the ink a
+   slight variation without filtering or distorting the glyph edges. */
+.paper-grain {
+  opacity: .095;
+  mix-blend-mode: multiply;
+  background: url('/textures/paper-grain.svg') repeat;
+  background-size: 180px 180px;
+}
+.paper-fibers {
+  opacity: .24;
+  mix-blend-mode: soft-light;
+  background: url('/textures/paper-fibers.svg') repeat;
+  background-size: 260px 260px;
+}
+.sunlight {
+  background:
+    radial-gradient(ellipse at 74% 23%, #ffffff1c 0%, #fffdf50a 29%, transparent 58%),
+    radial-gradient(ellipse at 12% 34%, #dceefd0b 0%, transparent 48%),
+    radial-gradient(ellipse at 68% 88%, #fff0d00a 0%, transparent 46%),
+    linear-gradient(119deg, transparent 24%, #ffffff0f 53%, transparent 77%);
+}
+.cloud-overlay {
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+.cloud-field {
+  position: absolute;
+  inset: 0;
+  /* One shared wind vector keeps the clouds together, including at the loop. */
+  --wind-delay: -70s;
+  transform: translate3d(-20vw, 12vh, 0);
+  animation: cloud-wind 180s linear var(--wind-delay) infinite;
+  will-change: transform;
+}
+.cloud-field-following { --wind-delay: -160s; }
+.cloud-shadow {
+  position: absolute;
+  width: clamp(280px, 42vw, 740px);
+  aspect-ratio: 12 / 7;
+  opacity: .145;
+  filter: blur(var(--cloud-blur, 9px));
+  /* Local drift is bounded: the formation never separates or changes course. */
+  animation: cloud-local-drift 180s ease-in-out var(--wind-delay) infinite alternate;
+}
+.cloud-shadow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 31% 38%, #8d99a4 0%, transparent 57%),
+    radial-gradient(ellipse at 72% 65%, #a6a49e 0%, transparent 64%),
+    #c4cbd0;
+  /* The SVG alpha varies with fractal density, leaving thin and thick patches. */
+  mask: var(--cloud-shape, url('/textures/cloud-shadow-one.svg')) center / contain no-repeat;
+  transform: rotate(var(--cloud-angle, -12deg));
+}
+.cloud-one { left: 10vw; top: 65vh; --local-x: .8vw; --local-y: -.5vh; }
+.cloud-two {
+  left: 45vw;
+  top: 40vh;
+  width: clamp(160px, 22vw, 390px);
+  opacity: .12;
+  --cloud-blur: 6px;
+  --cloud-shape: url('/textures/cloud-shadow-two.svg');
+  --cloud-angle: 9deg;
+  --local-x: -.6vw;
+  --local-y: .35vh;
+}
+.cloud-three {
+  left: 70vw;
+  top: 75vh;
+  width: clamp(90px, 11vw, 190px);
+  opacity: .125;
+  --cloud-shape: url('/textures/cloud-shadow-three.svg');
+  --cloud-blur: 4px;
+  --cloud-angle: -25deg;
+  --local-x: .5vw;
+  --local-y: -.3vh;
+}
+.cloud-four {
+  left: 5vw;
+  top: 10vh;
+  width: clamp(210px, 30vw, 530px);
+  opacity: .125;
+  --cloud-shape: url('/textures/cloud-shadow-four.svg');
+  --cloud-blur: 7px;
+  --cloud-angle: 21deg;
+  --local-x: -.4vw;
+  --local-y: .25vh;
+}
+@keyframes cloud-wind {
+  from { transform: translate3d(-90vw, 55vh, 0); }
+  to { transform: translate3d(90vw, -55vh, 0); }
+}
+@keyframes cloud-local-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--local-x), var(--local-y), 0); }
 }
 
-main {
-	width: 720px;
-	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
+@media (max-width: 760px) {
+  :root { --gutter: 40px; }
+  .reading-window { inset: clamp(44px, 11svh, 100px) 12%; }
+  .index-leaf { flex-basis: 100%; }
+  .post-list h2 { font-size: 20px; }
+  .prose { column-count: 1; font-size: 16px; line-height: 1.85; }
+  .prose h1 { font-size: 27px; }
+  .prose h2 { font-size: 21px; }
 }
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	margin: 0 0 1rem 0;
-	color: rgb(var(--black));
-	line-height: 1.2;
+@media (max-height: 500px) {
+  .reading-window { top: 36px; bottom: 36px; }
+  .post-list h2 { font-size: 19px; margin-bottom: 4px; }
+  .post-list a { padding: 6px 0; }
 }
-
-h1 {
-	font-size: 2em;
-	font-weight: 700;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-
-h2 {
-	font-size: 1.5em;
-}
-
-h3 {
-	font-size: 1.4em;
-}
-
-h4 {
-	font-size: 1.3em;
-}
-
-h5 {
-	font-size: 1.2em;
-}
-
-strong,
-b {
-	font-weight: 700;
-}
-
-a {
-	color: #0070f3;
-	text-decoration: none;
-}
-
-a:hover {
-	color: #000d8a;
-}
-
-p {
-	margin: 0;
-	margin-bottom: 1em;
-}
-
-.prose p {
-	margin-bottom: 1em;
-}
-
-ul li * {
-	text-decoration: none;
-}
-
-textarea {
-	width: 100%;
-	font-size: 16px;
-}
-
-input {
-	font-size: 16px;
-}
-
-table {
-	width: 100%;
-}
-
-img {
-	max-width: 100%;
-	height: auto;
-}
-
-code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
-	font-size: 0.9rem;
-}
-
-code.language-math {
-	background-color: transparent;
-}
-
-pre {
-	padding: 1.5em;
-	border-radius: 8px;
-}
-
-pre.astro-code {
-	line-height: 1.4;
-	font-size: 0.9em;
-}
-
-pre>code {
-	all: unset;
-}
-
-blockquote {
-	color: rgb(98, 124, 136);
-	font-weight: 300;
-	font-style: italic;
-	border-left: 3px solid #ccc;
-	padding: 0 0.8rem;
-	margin: 0 0.5rem;
-}
-
-blockquote strong {
-	color: rgb(98, 124, 136);
-}
-
-blockquote.callout {
-	font-style: normal;
-}
-
-blockquote div {
-	padding: 0 0.5rem 0 0.5rem;
-}
-
-table {
-	border-collapse: collapse;
-	/* overflow-x: auto; */
-}
-
-th {
-	background-color: #eee;
-}
-
-th,
-td {
-	border: 1px solid #ccc;
-	padding: 0.5rem;
-}
-
-@media only screen and (max-width: 480px) {
-
-	/* horizontal scrollbar for tables if mobile screen */
-	.tablemobile {
-		overflow-x: auto;
-		display: block;
-	}
-}
-
-
-h2 {
-	color: rgb(1, 33, 151);
-}
-
-h3 {
-	color: rgb(45, 85, 231)
-}
-
-/* # TOC */
-@media only screen and (max-width: 1200px) {
-	.toc {
-		display: none;
-	}
-}
-
-.toc {
-	position: fixed;
-	left: 3em;
-	top: 5em;
-	padding: 1em;
-	width: 16em;
-	line-height: 2;
-}
-
-.toc ol {
-	list-style: none;
-	padding: 0;
-	margin: 0;
-}
-
-.toc ol ol {
-	padding-left: 2em;
-}
-
-.toc .toc-item a {
-	padding: 0 0.5rem;
-}
-
-.toc .toc-item a:hover {
-	/* background-color: #c9e2ff; */
-	color: black;
-}
-
-.toc .toc-level-1 {
-	font-size: 1.2rem;
-	font-weight: 800;
-}
-
-.toc .toc-level-2 {
-	font-size: 1rem;
-	font-weight: 400;
-}
-
-.toc .toc-level-3 {
-	font-size: 0.9rem;
-	font-weight: 400;
-}
-
-.toc li a {
-	display: inline-block;
-	color: #aaa;
-	text-decoration: none;
-	transition: all 0.3s cubic-bezier(0.230, 1.000, 0.320, 1.000);
-}
-
-.toc li.visible>a {
-	color: #111;
-	transform: translate(5px);
-}
-
-
-.toc-link.active {
-	color: #111;
-}
-
-:target::before {
-	content: "";
-	display: block;
-	height: 4rem;
-	/* fixed header height*/
-	margin: -4rem 0 0;
-	/* negative fixed header height */
-}
-
-hr {
-	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
-}
-
-@media (max-width: 720px) {
-	body {
-		font-size: 18px;
-	}
-
-	main {
-		padding: 1em;
-	}
-}
-
-.sr-only {
-	border: 0;
-	padding: 0;
-	margin: 0;
-	position: absolute !important;
-	height: 1px;
-	width: 1px;
-	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
-	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
-	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto seperate lines and some screen readers do not understand line feeds as a space */
-	white-space: nowrap;
-}
-
-
-/* swiper-slide moved to global because it is added in runtime */
-.swiper-slide {
-	flex: 0 0 100%;
-	margin-right: 20px;
-	background-color: #fff;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	font-size: 24px;
-}
-
-em {
-	/* color: #75afdb */
-}
-
-strong {
-	/* color: #3634a9; */
+@media print {
+  body { height: auto; overflow: visible; background: white; }
+  .sky-scene { display: none; }
+  .reading-surface { height: auto; }
+  .reading-window { position: static; overflow: visible; }
+  .prose { height: auto; columns: auto; transform: none !important; }
+  .index-track { display: block; transform: none !important; }
+  .index-leaf { height: auto; padding: 20px; }
+  .post-list { display: block; }
 }

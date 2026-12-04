@@ -1,53 +1,13 @@
 ---
-interface Props {
-  caption: string;
-  image: string;
-  width?: string;
-}
-const { caption, image, width = "100%" } = Astro.props;
+interface Props { caption: string; image: string; width?: string; }
+const { caption, image, width = '100%' } = Astro.props;
 ---
-
-<script>
-  class ImageWithCaption extends HTMLElement {
-    shadow: ShadowRoot;
-    constructor() {
-      super();
-      this.shadow = this.attachShadow({ mode: "open" });
-      const src = this.getAttribute("src");
-      const caption = this.getAttribute("caption");
-      const width = this.getAttribute("width") || "100%";
-      const template = document.createElement("template");
-      template.innerHTML = `
-      <style>
-        .container {
-          display: flex;
-          flex-direction: column; 
-          justify-content: center;
-          align-items: center;      
-        }
-        img {
-          max-width: ${width};
-          margin-left: auto;
-          margin-right: auto; 
-        }
-        .caption {
-          font-size: 0.8rem;
-          color: #aaa;
-        }
-      </style>
-      <div class="container">
-        <img src=${src}></img>
-        <div class="caption">${caption}</div>
-      </div>
-    `;
-      this.shadow.append(template.content.cloneNode(true));
-    }
-    // connectedCallback(){
-    //   this.shadow.innerHTML="<div>hello</div>"
-    // }
-  }
-  if (!customElements.get("image-with-caption")) {
-    customElements.define("image-with-caption", ImageWithCaption);
-  }
-</script>
-<image-with-caption src={image} caption={caption} width={width}/>
+<figure style={`--image-width: ${width}`}>
+  <img src={image} alt={caption} loading="eager" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  figure { margin: 1.2em 0; break-inside: avoid; text-align: center; }
+  figure img { width: auto; max-width: min(100%, var(--image-width)); max-height: calc(var(--page-height, 600px) * .65); object-fit: contain; margin: 0 auto; }
+  figcaption { font-size: 13px; line-height: 1.6; color: var(--muted); margin-top: 8px; }
+</style>
