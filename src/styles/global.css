@@ -9,10 +9,12 @@
   --muted: #828270;
   --olive: #69704f;
   --gutter: clamp(56px, 6vw, 100px);
-  --serif: Minion, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, serif;
+  --serif: Minion, 'Noto Serif SC Variable', 'Songti SC', SimSun, serif;
   color-scheme: light;
   font-family: var(--serif);
   color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   background: #fffffd;
   font-synthesis: none;
 }
@@ -204,10 +206,10 @@ time { font-size: 13px; letter-spacing: .1em; color: var(--muted); }
 .cloud-field-following { --wind-delay: -160s; }
 .cloud-shadow {
   position: absolute;
-  width: clamp(280px, 42vw, 740px);
+  width: clamp(300px, 54vw, 940px);
   aspect-ratio: 12 / 7;
   opacity: .145;
-  filter: blur(var(--cloud-blur, 9px));
+  filter: blur(var(--cloud-blur, 3px));
   /* Local drift is bounded: the formation never separates or changes course. */
   animation: cloud-local-drift 180s ease-in-out var(--wind-delay) infinite alternate;
 }
@@ -229,7 +231,7 @@ time { font-size: 13px; letter-spacing: .1em; color: var(--muted); }
   top: 40vh;
   width: clamp(160px, 22vw, 390px);
   opacity: .12;
-  --cloud-blur: 6px;
+  --cloud-blur: 2px;
   --cloud-shape: url('/textures/cloud-shadow-two.svg');
   --cloud-angle: 9deg;
   --local-x: -.6vw;
@@ -238,10 +240,10 @@ time { font-size: 13px; letter-spacing: .1em; color: var(--muted); }
 .cloud-three {
   left: 70vw;
   top: 75vh;
-  width: clamp(90px, 11vw, 190px);
+  width: clamp(50px, 6vw, 100px);
   opacity: .125;
   --cloud-shape: url('/textures/cloud-shadow-three.svg');
-  --cloud-blur: 4px;
+  --cloud-blur: 1px;
   --cloud-angle: -25deg;
   --local-x: .5vw;
   --local-y: -.3vh;
@@ -249,10 +251,10 @@ time { font-size: 13px; letter-spacing: .1em; color: var(--muted); }
 .cloud-four {
   left: 5vw;
   top: 10vh;
-  width: clamp(210px, 30vw, 530px);
+  width: clamp(190px, 33vw, 580px);
   opacity: .125;
   --cloud-shape: url('/textures/cloud-shadow-four.svg');
-  --cloud-blur: 7px;
+  --cloud-blur: 2.5px;
   --cloud-angle: 21deg;
   --local-x: -.4vw;
   --local-y: .25vh;

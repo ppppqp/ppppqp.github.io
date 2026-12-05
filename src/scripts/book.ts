@@ -168,6 +168,7 @@ function initBook() {
     if (location.hash) pageForAnchor(decodeURIComponent(location.hash.slice(1)));
   });
   window.addEventListener('load', measure, { signal });
+  document.fonts.addEventListener('loadingdone', measure, { signal });
   prose?.querySelectorAll('img').forEach(img => img.addEventListener('load', measure, { signal }));
   reducedMotion.addEventListener('change', measure, { signal });
   measure();

@@ -6,10 +6,31 @@
       <feTurbulence type="fractalNoise" baseFrequency=".005 .009" numOctaves="3" seed="52" result="density"/>
       <feColorMatrix in="density" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.35 0 0 0 -.08" result="translucency"/>
       <feComposite in="outline" in2="translucency" operator="in"/>
-      <feGaussianBlur stdDeviation="3.5"/>
+      <feGaussianBlur stdDeviation="1.5"/>
     </filter>
+    <filter id="diffuse" x="-25%" y="-35%" width="150%" height="170%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <linearGradient id="edge-sharp" x1="10%" y1="100%" x2="90%" y2="0%">
+      <stop offset="15%" stop-color="white"/>
+      <stop offset="85%" stop-color="black"/>
+    </linearGradient>
+    <linearGradient id="edge-soft" x1="10%" y1="100%" x2="90%" y2="0%">
+      <stop offset="15%" stop-color="black"/>
+      <stop offset="85%" stop-color="white"/>
+    </linearGradient>
+    <mask id="sharp-side" maskUnits="userSpaceOnUse" x="-180" y="-140" width="1560" height="980" style="mask-type:luminance">
+      <path d="M-180-140H1380V840H-180Z" fill="url(#edge-sharp)"/>
+    </mask>
+    <mask id="soft-side" maskUnits="userSpaceOnUse" x="-180" y="-140" width="1560" height="980" style="mask-type:luminance">
+      <path d="M-180-140H1380V840H-180Z" fill="url(#edge-soft)"/>
+    </mask>
   </defs>
-  <g filter="url(#contour)" fill-rule="evenodd">
+  <defs>
+    <g id="cloud-shape" filter="url(#contour)" fill-rule="evenodd">
     <path opacity="1" d="M161 306C94 261 138 197 210 219C236 162 300 150 342 185C379 149 423 174 455 159C493 138 475 88 533 87C585 85 576 146 627 148C680 150 719 117 762 152C802 184 769 226 817 239C864 252 905 211 952 248C991 279 959 318 995 343C1033 371 1100 357 1107 408C1112 454 1047 452 1021 481C996 510 1018 557 973 578C928 598 894 548 852 562C794 582 778 625 725 598C683 576 702 540 654 536C597 530 576 572 527 559C475 546 473 500 425 512C375 525 352 583 302 555C255 529 289 487 251 466C210 444 166 465 138 428C111 391 167 359 161 306Z M370 311C343 345 382 365 414 359C452 353 438 403 483 408C524 414 536 377 570 393C617 414 625 452 672 430C716 408 683 372 721 346C755 322 799 357 813 321C829 278 778 266 751 281C709 306 676 269 638 291C606 310 580 283 550 298C511 318 477 286 448 308C417 333 394 280 370 311Z"/>
   </g>
+  </defs>
+  <use href="#cloud-shape" mask="url(#sharp-side)"/>
+  <g mask="url(#soft-side)"><use href="#cloud-shape" filter="url(#diffuse)"/></g>
 </svg>
